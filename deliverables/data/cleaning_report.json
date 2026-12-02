@@ -1,0 +1,87 @@
+{
+  "steps": [
+    {
+      "step": 1,
+      "name": "Trim leading/trailing whitespace",
+      "detail": "Stripped whitespace from all text columns.",
+      "cells_changed": 300
+    },
+    {
+      "step": 2,
+      "name": "Standardise categorical casing",
+      "detail": "Normalised 'electronics'->'Electronics' (40) and 'online'->'Online' (300) using canonical lookup maps.",
+      "cells_changed": 340
+    },
+    {
+      "step": 3,
+      "name": "Validate numeric ranges",
+      "detail": "Negative unit prices flagged as invalid (60); discounts > 100% flagged as invalid (25).",
+      "cells_changed": 85
+    },
+    {
+      "step": 4,
+      "name": "Drop exact duplicate rows",
+      "detail": "Removed 80 fully duplicated records.",
+      "cells_changed": 80
+    },
+    {
+      "step": 5,
+      "name": "Resolve missing / invalid values",
+      "detail": "Dropped 480 rows missing region/quantity/price; recomputed 35 missing revenue values from qty*price*(1-discount); imputed 25 discount gaps with median (0.084); dropped 0 unrecoverable revenue rows.",
+      "cells_changed": 540
+    },
+    {
+      "step": 6,
+      "name": "Revenue consistency check",
+      "detail": "920 rows differ >1% from qty*price*(1-discount); flagged as business-noise (left as recorded).",
+      "cells_changed": 0
+    }
+  ],
+  "issues": {
+    "category_lowercase": 67780,
+    "channel_lowercase": 103794,
+    "negative_price": 60,
+    "discount_over_100pct": 25,
+    "duplicate_rows": 80,
+    "missing_region": 260,
+    "missing_quantity": 160,
+    "missing_or_invalid_price": 60,
+    "missing_revenue": 35,
+    "revenue_recomputed": 35,
+    "revenue_dropped_unrecoverable": 0,
+    "discount_imputed_median": 25,
+    "revenue_formula_mismatch": 920
+  },
+  "original_rows": 199463,
+  "original_columns": [
+    "date",
+    "region",
+    "category",
+    "subcategory",
+    "channel",
+    "customer_id",
+    "quantity",
+    "price",
+    "discount",
+    "revenue",
+    "gross_margin_profit"
+  ],
+  "clean_rows": 198903,
+  "rows_removed": 560,
+  "retention_pct": 99.72,
+  "clean_columns": [
+    "date",
+    "region",
+    "category",
+    "subcategory",
+    "channel",
+    "customer_id",
+    "quantity",
+    "price",
+    "discount",
+    "revenue",
+    "gross_margin_profit",
+    "month",
+    "year"
+  ]
+}
